@@ -11,11 +11,11 @@ struct InlinePlayerView: View {
 
     var body: some View {
 
-        VStack(spacing: 20) {
+        VStack(spacing: 16) {
 
             // MARK: - Header
 
-            HStack {
+            HStack(alignment: .top) {
 
                 VStack(
                     alignment: .leading,
@@ -24,12 +24,14 @@ struct InlinePlayerView: View {
 
                     Text(file.name)
                         .font(.headline)
+                        .lineLimit(1)
 
                     Text(
                         file.isVideo
                         ? "Vídeo MP4"
                         : "Áudio MP3"
                     )
+                    .font(.caption)
                     .foregroundColor(.gray)
                 }
 
@@ -45,10 +47,7 @@ struct InlinePlayerView: View {
 
                 } label: {
 
-                    Label(
-                        "Stop",
-                        systemImage: "stop.fill"
-                    )
+                    Image(systemName: "stop.fill")
                 }
                 .buttonStyle(.bordered)
 
@@ -65,55 +64,58 @@ struct InlinePlayerView: View {
 
                 } label: {
 
-                    Label(
-                        "Fechar",
-                        systemImage: "xmark"
-                    )
+                    Image(systemName: "xmark")
                 }
                 .buttonStyle(.borderedProminent)
             }
 
-            // MARK: - Video Player
+            // MARK: - Video
 
             if file.isVideo {
 
                 if let player {
 
                     MacVideoPlayer(player: player)
-                        .frame(height: 420)
-                        .cornerRadius(24)
+                        .frame(height: 360)
+                        .clipShape(
+                            RoundedRectangle(
+                                cornerRadius: 24
+                            )
+                        )
                 }
 
             } else {
 
-                // MARK: - Audio Player
+                // MARK: - Audio
 
-                VStack(spacing: 24) {
+                if let player {
 
-                    Image(systemName: "music.note")
-                        .font(.system(size: 72))
-                        .foregroundColor(.purple)
-
-                    if let player {
-
-                        MacVideoPlayer(player: player)
-                            .frame(height: 70)
-                            .cornerRadius(16)
-                    }
+                    AudioPlayerView(
+                        player: player,
+                        title: file.name
+                    )
                 }
-                .frame(maxWidth: .infinity)
-                .padding(40)
-                .background(
-                    Color.white.opacity(0.04)
-                )
-                .cornerRadius(24)
             }
         }
-        .padding(24)
+        .padding(18)
         .background(
-            Color.white.opacity(0.03)
+            RoundedRectangle(cornerRadius: 28)
+                .fill(
+                    Color.white.opacity(0.04)
+                )
         )
-        .cornerRadius(28)
+        .overlay {
+
+            RoundedRectangle(cornerRadius: 28)
+                .stroke(
+                    Color.white.opacity(0.05),
+                    lineWidth: 1
+                )
+        }
+        .transition(
+            .move(edge: .top)
+            .combined(with: .opacity)
+        )
         .onAppear {
 
             player = AVPlayer(url: file.url)
