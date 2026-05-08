@@ -13,5 +13,8 @@ struct Xfdn_YTApp: App {
         WindowGroup {
             ContentView()
         }
+        
+        .windowResizability(.contentSize)
+        .defaultSize(width: 1600, height: 950)
     }
 }

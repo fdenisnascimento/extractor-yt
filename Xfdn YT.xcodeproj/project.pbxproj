@@ -6,13 +6,31 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		5CE7AAD92FAE4A5A00958B7B /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 5CE7AAD82FAE4A5A00958B7B /* README.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		5CE7AA872FAE31A700958B7B /* Xfdn YT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Xfdn YT.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5CE7AAD82FAE4A5A00958B7B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5CE7AAA12FAE321800958B7B /* Exceptions for "Xfdn YT" folder in "Xfdn YT" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/VideoInfo.swift,
+			);
+			target = 5CE7AA862FAE31A700958B7B /* Xfdn YT */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5CE7AA892FAE31A700958B7B /* Xfdn YT */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5CE7AAA12FAE321800958B7B /* Exceptions for "Xfdn YT" folder in "Xfdn YT" target */,
+			);
 			path = "Xfdn YT";
 			sourceTree = "<group>";
 		};
@@ -34,6 +52,7 @@
 			children = (
 				5CE7AA892FAE31A700958B7B /* Xfdn YT */,
 				5CE7AA882FAE31A700958B7B /* Products */,
+				5CE7AAD82FAE4A5A00958B7B /* README.md */,
 			);
 			sourceTree = "<group>";
 		};
@@ -109,6 +128,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5CE7AAD92FAE4A5A00958B7B /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -254,10 +274,9 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4VCXQ8P3R3;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -286,10 +305,9 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4VCXQ8P3R3;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
