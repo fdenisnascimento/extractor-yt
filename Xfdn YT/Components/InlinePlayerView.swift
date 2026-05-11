@@ -120,7 +120,18 @@ struct InlinePlayerView: View {
 
             player = AVPlayer(url: file.url)
 
-            player?.play()
+               MediaSessionManager.shared
+                   .currentPlayer = player
+
+               MediaSessionManager.shared
+                   .setupRemoteTransportControls()
+
+               MediaSessionManager.shared
+                   .setupNowPlaying(
+                       title: file.name
+                   )
+
+               player?.play()
         }
         .onDisappear {
 
@@ -130,3 +141,4 @@ struct InlinePlayerView: View {
         }
     }
 }
+
